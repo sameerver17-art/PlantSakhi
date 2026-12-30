@@ -1,41 +1,104 @@
-# PlantSakhi — Fresh Starter
 
-A clean React + FastAPI application based on the supplied PlantSakhi UI references.
+# 🌱 PlantSakhi – AI-Based Plant Disease Finder
 
-## Features
-- Home, Scan, History and About pages
-- Drag-and-drop image upload, file picker and camera capture
-- Diagnosis history stored in SQLite
-- Hinglish / Hindi / English assistant interface
-- Disease information lookup from the supplied Patho_Plant CSV when available
-- Honest model status: predictions are disabled until trained model weights are supplied
+PlantSakhi is an AI-powered web application designed to identify plant diseases from leaf images and provide useful information to support plant care.
 
-## Run locally
+It also features **Shanaya**, an AI assistant designed to help users with plant-related queries.
 
-### Backend
-```bash
+## ✨ Features
+
+- Upload plant leaf images for disease analysis.
+- AI-based image classification using MobileNetV2.
+- Display predicted disease and confidence score.
+- Plant disease information and care suggestions.
+- React-based interactive frontend.
+- FastAPI backend.
+- Shanaya AI assistant integration.
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- React
+- Vite
+- JavaScript
+- CSS
+
+**Backend**
+- Python
+- FastAPI
+- SQLite
+
+**AI/ML**
+- PyTorch
+- MobileNetV2
+- Image Processing
+
+**AI Assistant**
+- Google Gemini API
+
+## 📁 Project Structure
+
+PlantSakhi/
+├── backend/
+│   ├── models/
+│   ├── main.py
+│   ├── predictor.py
+│   ├── database.py
+│   ├── disease_info.py
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── index.html
+├── .gitignore
+└── README.md
+
+## ⚙️ Installation
+
+### 1. Clone the repository
+
+git clone https://github.com/sameerver17-art/PlantSakhi.git
+
+cd PlantSakhi
+
+### 2. Backend setup
+
 cd backend
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+
+python -m venv venv
+
+venv\Scripts\activate
+
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
 
-### Frontend
-```bash
+Configure your environment variables using the provided .env.example file.
+
+### 3. Run the backend
+
+python -m uvicorn main:app --reload
+
+### 4. Frontend setup
+
+Open another terminal:
+
 cd frontend
+
 npm install
+
 npm run dev
-```
-Open the Vite URL shown in the terminal. The frontend expects the API at `http://127.0.0.1:8000`.
 
-## Enable actual AI disease prediction
-Place a compatible trained model at `backend/models/plant_disease_model.pth` and implement/verify its exact architecture and class-index mapping in `backend/predictor.py`. The starter intentionally does not invent a diagnosis when weights are absent.
+## 🔐 Environment Variables
 
-## Optional AI chatbot
-Set `OPENAI_API_KEY` in `backend/.env` and install/configure the official OpenAI Python SDK if you want model-powered responses. Without a key, Shanaya uses a small safe offline FAQ response set.
+Create a local `.env` file inside the backend directory and configure the required API keys.
 
+Never upload your actual API keys or secrets.
 
-## Trained model integration
-The supplied MobileNetV2 checkpoint and matching 15-class `class_names.json` are installed in `backend/models/`. Install backend dependencies with `pip install -r requirements.txt`. The first prediction loads the checkpoint and may take a little longer. The model was trained on 15 PlantVillage categories (pepper, potato and tomato), not 38 classes. Its output is an estimate; validate on independent field photos before relying on it. The model's reported softmax score is not a calibrated probability.
+## 🚧 Project Status
+
+Actively developed and improved.
+
+## 👨‍💻 Developer
+
+Sameer Verma
+
+GitHub: https://github.com/sameerver17-art
