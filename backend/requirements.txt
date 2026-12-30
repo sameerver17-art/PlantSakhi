@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+sqlalchemy
+python-dotenv
+torch
+torchvision
